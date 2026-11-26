@@ -47,7 +47,8 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation(libs.retrofit.serialization)
     implementation(libs.kotlinx.serialization.json)
-
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging)
 
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
