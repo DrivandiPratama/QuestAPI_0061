@@ -1,0 +1,28 @@
+package com.example.myapplication.repositori
+
+import com.example.myapplication.apiservice.ServiceApiSiswa
+import com.example.myapplication.modeldata.DataSiswa
+import retrofit2.Response
+import okhttp3.ResponseBody
+
+interface RepositoryDataSiswa {
+
+    suspend fun getDataSiswa(): List<DataSiswa>
+
+    suspend fun postDataSiswa(
+        dataSiswa: DataSiswa
+    ): Response<ResponseBody>
+}
+
+class JaringanRepositoryDataSiswa(
+    private val serviceApiSiswa: ServiceApiSiswa
+) : RepositoryDataSiswa {
+
+    override suspend fun getDataSiswa(): List<DataSiswa> =
+        serviceApiSiswa.getSiswa()
+
+    override suspend fun postDataSiswa(
+        dataSiswa: DataSiswa
+    ): Response<ResponseBody> =
+        serviceApiSiswa.postSiswa(dataSiswa)
+}
