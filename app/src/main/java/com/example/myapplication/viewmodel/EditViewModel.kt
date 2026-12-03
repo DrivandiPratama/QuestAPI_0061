@@ -53,6 +53,8 @@ class EditViewModel(
             )
             if (call.isSuccessful) {
                 println("Update Sukses : ${call.message()}")
+            } else {
+                println("Update Error : ${call.message()}")
             }
         }
     }
