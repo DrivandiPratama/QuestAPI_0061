@@ -1,0 +1,23 @@
+package com.example.myapplication.viewmodel
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.myapplication.repositori.RepositoryDataSiswa
+import com.example.myapplication.uicontroller.route.DestinasiDetail
+import com.example.myapplication.uicontroller.viewmodel.DetailSiswa
+import com.example.myapplication.uicontroller.viewmodel.UIStateSiswa
+import com.example.myapplication.uicontroller.viewmodel.toDataSiswa
+import com.example.myapplication.uicontroller.viewmodel.toUiStateSiswa
+import kotlinx.coroutines.launch
+import retrofit2.Response
+
+class EditViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+
+}
