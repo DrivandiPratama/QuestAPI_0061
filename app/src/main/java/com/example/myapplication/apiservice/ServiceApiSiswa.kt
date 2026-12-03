@@ -8,6 +8,7 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Path
 
 interface ServiceApiSiswa {
 
@@ -18,6 +19,11 @@ interface ServiceApiSiswa {
     suspend fun postSiswa(
         @Body dataSiswa: DataSiswa
     ): Response<ResponseBody>
+
+    @GET("bacaSatuTeman.php/{id}")
+    suspend fun getSiswa(
+        @Path("id") id: String
+    ): DataSiswa
 
     @PUT("updatetm.php")
     suspend fun editSiswa(
