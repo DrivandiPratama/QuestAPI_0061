@@ -15,6 +15,7 @@ interface RepositoryDataSiswa {
 
     suspend fun  getSatuDataSiswa(id: Int): DataSiswa
 
+    suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): retrofit2.Response<Void>
 
 }
 
