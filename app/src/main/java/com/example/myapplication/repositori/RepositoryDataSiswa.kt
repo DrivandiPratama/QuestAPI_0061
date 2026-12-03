@@ -13,11 +13,11 @@ interface RepositoryDataSiswa {
         dataSiswa: DataSiswa
     ): Response<ResponseBody>
 
-    suspend fun  getSatuDataSiswa(id: Int): DataSiswa
+    suspend fun getSatuDataSiswa(id: Int): DataSiswa
 
-    suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): retrofit2.Response<Void>
+    suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
 
-    suspend fun hapusSatuSiswa(id: Int): retrofit2.Response<Void>
+    suspend fun hapusSatuSiswa(id: Int): Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
@@ -32,18 +32,18 @@ class JaringanRepositoryDataSiswa(
     ): Response<ResponseBody> =
         serviceApiSiswa.postSiswa(dataSiswa)
 
-    override suspend fun  getSatuDataSiswa(
+    override suspend fun getSatuDataSiswa(
         id: Int
     ): DataSiswa =
         serviceApiSiswa.getSatuSiswa(id)
 
     override suspend fun editSatuSiswa(
         id: Int, dataSiswa: DataSiswa
-    ): retrofit2.Response<Void> =
-        serviceApiSiswa.editSiswa(id, dataSiswa)
+    ): Response<Void> =
+        serviceApiSiswa.editSatuSiswa(id, dataSiswa)
 
     override suspend fun hapusSatuSiswa(
         id: Int
-    ): retrofit2.Response<Void> =
+    ): Response<Void> =
         serviceApiSiswa.hapusSatuSiswa(id)
 }
