@@ -12,6 +12,10 @@ interface RepositoryDataSiswa {
     suspend fun postDataSiswa(
         dataSiswa: DataSiswa
     ): Response<ResponseBody>
+
+    suspend fun  getSatuDataSiswa(id: Int): DataSiswa
+
+
 }
 
 class JaringanRepositoryDataSiswa(
@@ -25,4 +29,5 @@ class JaringanRepositoryDataSiswa(
         dataSiswa: DataSiswa
     ): Response<ResponseBody> =
         serviceApiSiswa.postSiswa(dataSiswa)
+
 }
