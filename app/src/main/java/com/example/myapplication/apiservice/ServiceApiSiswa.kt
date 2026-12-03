@@ -24,4 +24,8 @@ interface ServiceApiSiswa {
         @Body dataSiswa: DataSiswa
     ): Response<ResponseBody>
 
+    @DELETE("deleteTM.php")
+    suspend fun deleteSiswa(
+        @Body dataSiswa: DataSiswa
+    ): Response<ResponseBody>
 }
