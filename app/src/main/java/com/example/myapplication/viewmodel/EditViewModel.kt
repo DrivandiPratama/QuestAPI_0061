@@ -46,5 +46,9 @@ class EditViewModel(
         }
     }
 
-
+    suspend fun editSatuSiswa() {
+        if (validasiInput(uiStateSiswa.detailSiswa)) {
+            
+        }
+    }
 }
