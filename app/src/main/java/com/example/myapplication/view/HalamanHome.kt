@@ -1,27 +1,40 @@
 package com.example.myapplication.uicontroller.view
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.modeldata.DataSiswa
 import com.example.myapplication.uicontroller.viewmodel.HomeViewModel
 import com.example.myapplication.uicontroller.viewmodel.PenyediaViewModel
 import com.example.myapplication.uicontroller.viewmodel.StatusUiSiswa
-import androidx.compose.runtime.DisposableEffect
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HalamanHome(
     navigateToItemEntry: () -> Unit,
+    onDetailClick: (Int) -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(
         factory = PenyediaViewModel.Factory
@@ -60,6 +73,7 @@ fun HalamanHome(
 
         HomeBody(
             statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = onDetailClick,
             retryAction = viewModel::loadSiswa,
             modifier = modifier.padding(innerPadding)
         )
@@ -69,6 +83,7 @@ fun HalamanHome(
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -92,7 +107,10 @@ fun HomeBody(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         items(statusUiSiswa.siswa) { siswa ->
-                            ItemSiswa(siswa = siswa)
+                            ItemSiswa(
+                                siswa = siswa,
+                                onSiswaClick = onSiswaClick
+                            )
                         }
                     }
                 }
@@ -112,12 +130,14 @@ fun HomeBody(
 @Composable
 fun ItemSiswa(
     siswa: DataSiswa,
+    onSiswaClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp),
+            .padding(vertical = 6.dp)
+            .clickable { onSiswaClick(siswa.id) },
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp
         )
