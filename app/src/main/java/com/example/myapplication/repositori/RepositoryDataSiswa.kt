@@ -32,4 +32,10 @@ class JaringanRepositoryDataSiswa(
     ): Response<ResponseBody> =
         serviceApiSiswa.postSiswa(dataSiswa)
 
+    override suspend fun  getSatuDataSiswa(
+        id: Int
+    ): DataSiswa =
+        serviceApiSiswa.getSatuSiswa(id)
+
+
 }
