@@ -51,7 +51,9 @@ class EditViewModel(
             val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
                 idSiswa, uiStateSiswa.detailSiswa.toDataSiswa()
             )
-            
+            if (call.isSuccessful) {
+                println("Update Sukses : ${call.message()}")
+            }
         }
     }
 }
